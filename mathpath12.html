@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<title>MathPath 12 — Ôn thi THPT 2026</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--line:#263550;--text:#edf3ff;--muted:#9aabc6;--blue:#6d9cff;--cyan:#55d6cf;--purple:#a78bfa;--gold:#f5c76a;--good:#4ade80;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#26396a 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer}.shell{max-width:1200px;margin:auto;padding:24px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;font-size:22px;box-shadow:0 8px 28px #6d9cff44}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase}.top-actions{display:flex;gap:10px;align-items:center}.pill{border:1px solid var(--line);background:#111a2c;color:var(--muted);padding:8px 12px;border-radius:999px;font-size:12px}
+.hero{display:grid;grid-template-columns:1.45fr .8fr;gap:18px;margin-bottom:20px}.hero-main,.hero-side,.panel{background:linear-gradient(145deg,#172440,#111a2d 75%);border:1px solid var(--line);border-radius:24px}.hero-main{padding:30px;position:relative;overflow:hidden}.hero-main:after{content:"∑";position:absolute;right:25px;bottom:-65px;font-size:230px;color:#ffffff08;font-weight:900}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.hero h1{font-size:clamp(28px,4vw,43px);line-height:1.12;margin:12px 0}.hero p{color:var(--muted);max-width:650px;margin:0 0 22px}.primary{border:0;background:linear-gradient(100deg,#6d9cff,#8d83f6);color:#071225;padding:11px 17px;border-radius:12px;font-weight:800;box-shadow:0 8px 24px #6d9cff33}.secondary{border:1px solid var(--line);background:#ffffff08;color:var(--text);padding:10px 15px;border-radius:12px;font-weight:700}.hero-buttons{display:flex;gap:10px;flex-wrap:wrap}.hero-side{padding:22px;display:flex;flex-direction:column;justify-content:space-between}.side-label{color:var(--muted);font-size:12px}.big-number{font-size:40px;font-weight:850;letter-spacing:-2px;margin:5px 0}.progress{height:9px;background:#25334d;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--blue));border-radius:99px;width:0;transition:width .3s}.stat-row{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:8px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:5px;margin:0 0 18px}.tab{white-space:nowrap;border:1px solid var(--line);background:#111a2c;color:var(--muted);padding:10px 15px;border-radius:12px;font-weight:700}.tab.active{background:#253d68;border-color:#527bc2;color:white}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:22px 0 14px}.section-head h2{font-size:21px;margin:0}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}.search{background:#10192b;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:10px 13px;min-width:220px;outline:none}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.chapter{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px;text-align:left;color:var(--text);transition:.2s;min-height:150px}.chapter:hover{transform:translateY(-3px);border-color:#668bd0;background:var(--panel2)}.chapter-top{display:flex;justify-content:space-between;align-items:center}.chapter-icon{width:38px;height:38px;border-radius:12px;background:#263c62;display:grid;place-items:center;font-size:18px}.tag{font-size:11px;color:var(--cyan);background:#55d6cf14;border:1px solid #55d6cf30;padding:4px 8px;border-radius:99px}.chapter h3{font-size:15px;margin:13px 0 5px}.chapter p{font-size:12px;color:var(--muted);margin:0}.mini-progress{height:5px;background:#26334a;border-radius:9px;margin-top:14px;overflow:hidden}.mini-progress span{display:block;height:100%;background:var(--blue)}
+.panel{padding:22px;margin-top:18px;background:var(--panel)}.panel h2{margin:0 0 5px;font-size:20px}.muted{color:var(--muted)}.exam-layout{display:grid;grid-template-columns:1fr 290px;gap:16px}.question{background:#0e1728;border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:15px}.qtop{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.question h3{font-size:17px;margin:13px 0}.answers{display:grid;gap:9px}.answer{border:1px solid var(--line);background:#172238;color:var(--text);padding:11px 13px;border-radius:11px;text-align:left}.answer:hover{border-color:var(--blue)}.answer.selected{border-color:var(--blue);background:#263c62}.answer.correct{border-color:var(--good);background:#123326}.answer.wrong{border-color:#fb7185;background:#3b1c2a}.exam-side{background:#0e1728;border:1px solid var(--line);border-radius:16px;padding:18px;height:max-content}.timer{font-size:34px;font-weight:850;text-align:center;margin:8px 0 15px;font-variant-numeric:tabular-nums}.timer-buttons{display:flex;gap:8px}.timer-buttons button{flex:1}.source-list{display:grid;gap:10px}.source{padding:14px;border:1px solid var(--line);border-radius:13px;background:#0e1728}.source strong{display:block}.source span{font-size:12px;color:var(--muted)}.notice{padding:12px 14px;border-radius:12px;background:#f5c76a12;border:1px solid #f5c76a44;color:#e9d5a2;font-size:12px;margin-top:15px}
+footer{padding:28px 0 12px;text-align:center;color:#7586a3;font-size:12px}
+.hidden{display:none!important}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.exam-layout{grid-template-columns:1fr}.exam-side{order:-1}}
+@media(max-width:560px){.shell{padding:15px}.topbar{align-items:flex-start}.top-actions .pill{display:none}.hero-main{padding:22px}.grid{grid-template-columns:1fr}.search{min-width:0;width:100%}.section-head{align-items:stretch;flex-direction:column}.hero-side{min-height:170px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+  <div class="brand"><div class="logo">∑</div><div>MathPath 12<small>Study smarter · Aim higher</small></div></div>
+  <div class="top-actions"><span class="pill">LỘ TRÌNH ÔN THI 2026</span><span class="pill" id="dateLabel">Hôm nay</span></div>
+</header>
+<section class="hero">
+  <div class="hero-main">
+    <div class="eyebrow">Nền tảng ôn tập Toán 12</div>
+    <h1>Chinh phục kỳ thi<br>tốt nghiệp THPT 2026</h1>
+    <p>Hệ thống hóa kiến thức, luyện tập theo chuyên đề và theo dõi tiến độ học tập trong một không gian tập trung.</p>
+    <div class="hero-buttons"><button class="primary" onclick="switchTab('theory')">Bắt đầu ôn tập →</button><button class="secondary" onclick="switchTab('exam')">Vào phòng thi thử</button></div>
+  </div>
+  <div class="hero-side">
+    <div><div class="side-label">TIẾN ĐỘ HOÀN THÀNH CHUYÊN ĐỀ</div><div class="big-number" id="progressText">0%</div><div class="progress"><span id="overallBar"></span></div></div>
+    <div class="stat-row"><span id="doneText">0/6 chuyên đề hoàn thành</span><span>Keep going</span></div>
+  </div>
+</section>
+<nav class="tabs">
+  <button class="tab active" data-tab="theory" onclick="switchTab('theory')">▦　Tổng quan & lý thuyết</button>
+  <button class="tab" data-tab="exam" onclick="switchTab('exam')">◷　Thi thử</button>
+  <button class="tab" data-tab="sources" onclick="switchTab('sources')">▤　Tài liệu & nguồn</button>
+</nav>
+<main>
+<section id="theoryView">
+  <div class="section-head"><div><h2>Chương trình ôn tập</h2><p>Chọn chuyên đề để mở nội dung và đánh dấu tiến độ.</p></div><input class="search" id="search" placeholder="⌕  Tìm chuyên đề..." oninput="renderChapters()"></div>
+  <div class="grid" id="chapterGrid"></div>
+  <div class="panel" id="detailPanel"><div class="eyebrow">GÓC HỌC TẬP</div><h2>Học có chiến lược, tiến bộ có hệ thống</h2><p class="muted">Chọn một chuyên đề phía trên để xem mục tiêu học tập. Đánh dấu hoàn thành sau khi đã ôn lại lý thuyết và làm bài tập.</p></div>
+</section>
+<section id="examView" class="hidden">
+  <div class="section-head"><div><h2>Phòng thi thử</h2><p>Bài luyện mẫu để kiểm tra thao tác và làm quen giao diện.</p></div><span class="tag">BẢN DEMO</span></div>
+  <div class="exam-layout">
+    <div><div class="muted">Bài luyện gồm câu hỏi mẫu. Đây chưa phải đề thi chính thức.</div><div id="questionArea"></div><div style="display:flex;gap:9px;margin-top:14px;flex-wrap:wrap"><button class="secondary" onclick="prevQ()">← Câu trước</button><button class="primary" onclick="nextQ()">Câu tiếp theo →</button><button class="secondary" onclick="checkAnswers()">Chấm bài</button></div><p id="scoreLine" class="muted"></p></div>
+    <aside class="exam-side"><div class="side-label" style="text-align:center">THỜI GIAN LÀM BÀI</div><div class="timer" id="timer">90:00</div><div class="timer-buttons"><button class="primary" onclick="startTimer()">Bắt đầu</button><button class="secondary" onclick="resetTimer()">Đặt lại</button></div><div class="notice">Bài thi chính thức có cấu trúc và thời lượng theo quy định của Bộ GD&ĐT. Hãy kiểm tra hướng dẫn năm 2026 trước khi sử dụng đề luyện.</div></aside>
+  </div>
+</section>
+<section id="sourcesView" class="hidden">
+  <div class="section-head"><div><h2>Tài liệu & nguồn tham khảo</h2><p>Ưu tiên đối chiếu với tài liệu chính thống và sách giáo khoa đang học.</p></div></div>
+  <div class="source-list">
+    <div class="source"><strong>Bộ Giáo dục và Đào tạo</strong><span>Thông tin kỳ thi, quy chế và hướng dẫn chính thức.</span><p><a href="https://moet.gov.vn/" target="_blank" rel="noopener">Mở website Bộ GD&ĐT ↗</a></p></div>
+    <div class="source"><strong>Chương trình Giáo dục phổ thông 2018</strong><span>Căn cứ nội dung học tập và yêu cầu cần đạt.</span><p><a href="https://moet.gov.vn/" target="_blank" rel="noopener">Tra cứu văn bản ↗</a></p></div>
+    <div class="source"><strong>Sách giáo khoa Toán 12</strong><span>Sử dụng đúng bộ sách và phân phối chương trình của trường.</span><p class="muted">Bổ sung đường dẫn hoặc tài liệu lớp học của bạn tại đây.</p></div>
+  </div>
+  <div class="notice">Lưu ý: Website là công cụ học tập cá nhân, không đại diện cho Bộ GD&ĐT và không bảo đảm đề thi dự đoán trùng với đề thi thật.</div>
+</section>
+</main>
+<footer>MathPath 12 · Phiên bản học tập cá nhân · Dữ liệu tiến độ được lưu trên trình duyệt của bạn</footer>
+</div>
+<script>
+const chapters=[
+{n:"Chương 1",t:"Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",i:"📈",d:"Tính đơn điệu · Cực trị · GTLN-GTNN · Tiệm cận · Khảo sát hàm số",goal:"Nắm vững dấu của đạo hàm, bảng biến thiên và cách đọc đồ thị. Luyện các bài toán tối ưu và nhận dạng đồ thị."},
+{n:"Chương 2 & 5",t:"Vectơ và tọa độ trong không gian Oxyz",i:"📐",d:"Vectơ · Tích vô hướng · Phương trình đường thẳng · Mặt phẳng",goal:"Ôn tọa độ vectơ, tích vô hướng, phương trình mặt phẳng và đường thẳng; chú ý điều kiện song song, vuông góc."},
+{n:"Chương 3",t:"Các số đặc trưng của mẫu số liệu ghép nhóm",i:"📊",d:"Khoảng biến thiên · Tứ phân vị · Phương sai · Độ lệch chuẩn",goal:"Phân biệt các đại lượng thống kê và luyện cách đọc bảng tần số, tính các số đặc trưng của mẫu ghép nhóm."},
+{n:"Chương 4",t:"Nguyên hàm và tích phân",i:"∫",d:"Nguyên hàm · Tích phân · Diện tích hình phẳng · Thể tích",goal:"Ghi nhớ các nguyên hàm cơ bản, tính chất tích phân và nhận dạng ứng dụng hình học."},
+{n:"Chương 6",t:"Xác suất có điều kiện",i:"🎲",d:"Biến cố · Xác suất có điều kiện · Công thức nhân xác suất",goal:"Phân biệt xác suất có điều kiện và xác suất giao; luyện sơ đồ cây và công thức nhân."},
+{n:"Kỹ năng",t:"Chiến lược làm bài thi 90 phút",i:"⏱️",d:"Phân bổ thời gian · Đọc đề · Kiểm tra đáp án · Quản lý áp lực",goal:"Đọc kỹ yêu cầu, xử lý câu chắc trước, đánh dấu câu cần quay lại và dành thời gian kiểm tra."}
+];
+let completed=JSON.parse(localStorage.getItem('mathpath_done')||'[]');
+let activeQ=0,answers={},seconds=5400,timerId=null;
+const questions=[
+{q:"Cho hàm số f(x)=x²−4x+1. Giá trị nhỏ nhất của hàm số trên ℝ là bao nhiêu?",a:["−4","−3","−2","1"],c:1,e:"f(x)=(x−2)²−3 nên giá trị nhỏ nhất là −3 khi x=2."},
+{q:"Trong không gian Oxyz, vectơ u=(1;2;2) có độ dài bằng bao nhiêu?",a:["3","5","√5","√7"],c:0,e:"||u||=√(1²+2²+2²)=√9=3."},
+{q:"Một hộp có 3 bi đỏ và 2 bi xanh. Lấy ngẫu nhiên 1 viên. Xác suất lấy được bi đỏ là:",a:["2/5","3/5","1/2","3/2"],c:1,e:"Có 3 kết quả thuận lợi trên tổng 5 viên bi, nên xác suất là 3/5."}
+];
+function renderChapters(){const q=(document.getElementById('search').value||'').toLowerCase();const el=document.getElementById('chapterGrid');el.innerHTML='';chapters.forEach((c,i)=>{if(!(c.n+' '+c.t+' '+c.d).toLowerCase().includes(q))return;const done=completed.includes(i);const b=document.createElement('button');b.className='chapter';b.innerHTML=`<div class="chapter-top"><div class="chapter-icon">${c.i}</div><span class="tag">${done?'✓ HOÀN THÀNH':'CHƯA HOÀN THÀNH'}</span></div><h3>${c.n} · ${c.t}</h3><p>${c.d}</p><div class="mini-progress"><span style="width:${done?100:0}%"></span></div>`;b.onclick=()=>showDetail(i);el.appendChild(b)});updateProgress()}
+function showDetail(i){const c=chapters[i],done=completed.includes(i);document.getElementById('detailPanel').innerHTML=`<div class="eyebrow">${c.n.toUpperCase()}</div><h2>${c.t}</h2><p class="muted">${c.d}</p><h3>Mục tiêu ôn tập</h3><p>${c.goal}</p><button class="${done?'secondary':'primary'}" onclick="toggleDone(${i})">${done?'Bỏ đánh dấu hoàn thành':'✓ Đánh dấu đã ôn xong'}</button>`}
+function toggleDone(i){completed=completed.includes(i)?completed.filter(x=>x!==i):[...completed,i];localStorage.setItem('mathpath_done',JSON.stringify(completed));renderChapters();showDetail(i)}
+function updateProgress(){let p=Math.round(completed.length/chapters.length*100);document.getElementById('progressText').textContent=p+'%';document.getElementById('overallBar').style.width=p+'%';document.getElementById('doneText').textContent=completed.length+'/6 chuyên đề hoàn thành'}
+function switchTab(tab){['theory','exam','sources'].forEach(t=>{document.getElementById(t+'View').classList.toggle('hidden',t!==tab);document.querySelector(`[data-tab="${t}"]`).classList.toggle('active',t===tab)})}
+function renderQuestion(){const q=questions[activeQ];document.getElementById('questionArea').innerHTML=`<div class="question"><div class="qtop"><span>CÂU ${activeQ+1} / ${questions.length}</span><span>TRẮC NGHIỆM</span></div><h3>${q.q}</h3><div class="answers">${q.a.map((a,i)=>`<button class="answer ${answers[activeQ]===i?'selected':''}" onclick="choose(${i})">${'ABCD'[i]}. ${a}</button>`).join('')}</div><div id="explain"></div></div>`}
+function choose(i){answers[activeQ]=i;renderQuestion()}
+function nextQ(){activeQ=Math.min(questions.length-1,activeQ+1);renderQuestion()}
+function prevQ(){activeQ=Math.max(0,activeQ-1);renderQuestion()}
+function checkAnswers(){let score=0;questions.forEach((q,i)=>{if(answers[i]===q.c)score++});document.getElementById('scoreLine').textContent=`Kết quả: ${score}/${questions.length} câu đúng. Đáp án và lời giải sẽ hiển thị khi mở từng câu.`;const q=questions[activeQ];document.getElementById('explain').innerHTML=`<p class="muted" style="margin-bottom:0">Đáp án: <b>${'ABCD'[q.c]}</b>. ${q.e}</p>`}
+function showTime(){document.getElementById('timer').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
+function startTimer(){if(timerId)return;timerId=setInterval(()=>{if(seconds>0){seconds--;showTime()}else{clearInterval(timerId);timerId=null;alert('Đã hết giờ!')}},1000)}
+function resetTimer(){clearInterval(timerId);timerId=null;seconds=5400;showTime()}
+document.getElementById('dateLabel').textContent=new Intl.DateTimeFormat('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date());
+renderChapters();renderQuestion();showTime();
+</script>
+</body>
+</html>
